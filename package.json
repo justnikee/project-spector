@@ -1,0 +1,21 @@
+{
+  "name": "project-specter",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap:web": "npm install --workspace @specter/web --include-workspace-root",
+    "install:api": "python -m pip install -e \"./apps/api[dev]\"",
+    "dev:web": "npm run dev --workspace @specter/web",
+    "dev:infra": "docker compose up -d postgres redis",
+    "dev:infra:down": "docker compose down",
+    "build:web": "npm run build --workspace @specter/web",
+    "build:api": "python -m build ./apps/api",
+    "lint:web": "npm run lint --workspace @specter/web",
+    "typecheck:web": "npm run typecheck --workspace @specter/web",
+    "test:api": "python -m pytest apps/api/tests"
+  }
+}

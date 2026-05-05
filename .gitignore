@@ -1,0 +1,17 @@
+.next/
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+.env.*.local
+
+.commandcode

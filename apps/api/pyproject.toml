@@ -1,0 +1,44 @@
+[project]
+name = "project-specter-api"
+version = "0.1.0"
+description = "FastAPI backend for Project Specter"
+requires-python = ">=3.12"
+dependencies = [
+  "asyncpg>=0.30,<1.0",
+  "croniter>=3.0,<4.0",
+  "fastapi>=0.115,<1.0",
+  "langgraph>=0.2.60,<0.3.0",
+  "pydantic-settings>=2.6,<3.0",
+  "redis>=5.2,<6.0",
+  "sqlalchemy>=2.0.36,<3.0",
+  "tzdata>=2024.2",
+  "uvicorn[standard]>=0.32,<1.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "aiosqlite>=0.20,<1.0",
+  "build>=1.2,<2.0",
+  "httpx>=0.27,<1.0",
+  "pytest>=8.3,<9.0",
+  "pytest-asyncio>=0.24,<1.0",
+  "ruff>=0.7,<1.0"
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
